@@ -1,0 +1,191 @@
+
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Execution: lms</title>
+                    <style>
+                        :root {
+                            --primary: #6366f1;
+                            --secondary: #94a3b8;
+                            --success: #22c55e;
+                            --failed: #ef4444;
+                            --bg: #f8fafc;
+                        }
+                        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: #1e293b; margin: 0; padding: 40px; }
+                        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+                        .title-section h1 { font-size: 24px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 12px; color: #0f172a; }
+                        .title-section p { color: var(--secondary); margin: 4px 0 0 36px; font-size: 14px; }
+                        .progress-section { display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 600; }
+                        .finish-btn { background: #94a3b8; color: white; padding: 10px 20px; border-radius: 8px; font-weight: bold; border: none; opacity: 0.7; }
+                        
+                        .content-grid { display: grid; grid-template-cols: 1.5fr 0.5fr; gap: 32px; }
+                        
+                        .card { background: white; border-radius: 24px; padding: 32px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); }
+                        .card-title { font-size: 20px; font-weight: 800; margin-bottom: 32px; color: #334155; }
+                        
+                        .step { display: flex; align-items: flex-start; gap: 20px; padding: 24px 0; border-bottom: 1px solid #f1f5f9; position: relative; }
+                        .step:last-child { border: none; }
+                        .step-indicator { width: 12px; height: 12px; border-radius: 50%; background: #e2e8f0; margin-top: 6px; position: relative; z-index: 2; }
+                        .step.passed .step-indicator { background: var(--success); }
+                        .step.failed .step-indicator { background: var(--failed); }
+                        
+                        .step-info { flex: 1; }
+                        .step-name { font-weight: 700; font-size: 15px; color: #475569; margin-bottom: 16px; }
+                        .step-details { display: flex; gap: 40px; }
+                        .detail-group { flex: 1; }
+                        .detail-label { font-size: 11px; text-transform: uppercase; font-weight: 800; color: #94a3b8; margin-bottom: 6px; letter-spacing: 0.05em; }
+                        .detail-text { font-size: 14px; color: #64748b; font-weight: 500; }
+                        
+                        .status-icons { display: flex; gap: 12px; }
+                        .icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid #cbd5e1; font-size: 14px; color: #94a3b8; }
+                        .icon.active-pass { border-color: var(--success); color: var(--success); background: #f0fdf4; }
+                        .icon.active-fail { border-color: var(--failed); color: var(--failed); background: #fef2f2; }
+                        
+                        .sidebar-section { margin-bottom: 32px; }
+                        .sidebar-label { font-size: 16px; font-weight: 800; margin-bottom: 20px; color: #334155; }
+                        .status-box { display: flex; flex-direction: column; gap: 12px; }
+                        .status-item { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 12px; border: 1.5px solid #f1f5f9; font-weight: 600; font-size: 14px; color: #64748b; }
+                        .status-item.active { border-color: var(--failed); color: var(--failed); background: #fff1f2; }
+                        
+                        .result-card { margin-top: 32px; }
+                        .textarea-box { width: 100%; height: 120px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 16px; color: #64748b; font-size: 14px; resize: none; box-sizing: border-box; }
+                        
+                        .screenshot-section { margin-top: 32px; }
+                        .screenshot-section img { width: 100%; border-radius: 16px; border: 1px solid #e2e8f0; margin-top: 16px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div class="title-section">
+                            <h1><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Execution: lms</h1>
+                            <p>lms</p>
+                        </div>
+                        <div class="progress-section">
+                            <span>Progress: 100%</span>
+                            <button class="finish-btn">Finish Execution</button>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-title">Test Steps</div>
+                            
+                                <div class="step failed">
+                                    <div class="step-indicator"></div>
+                                    <div class="step-info">
+                                        <div class="step-name">Step 1</div>
+                                        <div class="step-details">
+                                            <div class="detail-group">
+                                                <div class="detail-label">Action</div>
+                                                <div class="detail-text">Navigate to Login Page</div>
+                                            </div>
+                                            <div class="detail-group">
+                                                <div class="detail-label">Expected Result</div>
+                                                <div class="detail-text">Login page displayed</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="status-icons">
+                                        <div class="icon ">✓</div>
+                                        <div class="icon active-fail">✕</div>
+                                    </div>
+                                </div>
+                            
+                                <div class="step pending">
+                                    <div class="step-indicator"></div>
+                                    <div class="step-info">
+                                        <div class="step-name">Step 2</div>
+                                        <div class="step-details">
+                                            <div class="detail-group">
+                                                <div class="detail-label">Action</div>
+                                                <div class="detail-text">Enter valid username</div>
+                                            </div>
+                                            <div class="detail-group">
+                                                <div class="detail-label">Expected Result</div>
+                                                <div class="detail-text">Username accepted</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="status-icons">
+                                        <div class="icon ">✓</div>
+                                        <div class="icon ">✕</div>
+                                    </div>
+                                </div>
+                            
+                                <div class="step pending">
+                                    <div class="step-indicator"></div>
+                                    <div class="step-info">
+                                        <div class="step-name">Step 3</div>
+                                        <div class="step-details">
+                                            <div class="detail-group">
+                                                <div class="detail-label">Action</div>
+                                                <div class="detail-text">Enter valid password</div>
+                                            </div>
+                                            <div class="detail-group">
+                                                <div class="detail-label">Expected Result</div>
+                                                <div class="detail-text">Password accepted</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="status-icons">
+                                        <div class="icon ">✓</div>
+                                        <div class="icon ">✕</div>
+                                    </div>
+                                </div>
+                            
+                                <div class="step pending">
+                                    <div class="step-indicator"></div>
+                                    <div class="step-info">
+                                        <div class="step-name">Step 4</div>
+                                        <div class="step-details">
+                                            <div class="detail-group">
+                                                <div class="detail-label">Action</div>
+                                                <div class="detail-text">Click Login button</div>
+                                            </div>
+                                            <div class="detail-group">
+                                                <div class="detail-label">Expected Result</div>
+                                                <div class="detail-text">Dashboard loaded</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="status-icons">
+                                        <div class="icon ">✓</div>
+                                        <div class="icon ">✕</div>
+                                    </div>
+                                </div>
+                            
+                            
+                            <div class="screenshot-section">
+                                <div class="detail-label">Failure Screenshot</div>
+                                <img src="null" alt="Screenshot">
+                            </div>
+                        </div>
+
+                        <div class="sidebar">
+                            <div class="card sidebar-section">
+                                <div class="sidebar-label">Execution Result</div>
+                                <div class="status-box">
+                                    <div class="status-item">Passed</div>
+                                    <div class="status-item active">Failed</div>
+                                    <div class="status-item">Blocked</div>
+                                </div>
+                                
+                                <div class="result-card">
+                                    <div class="detail-label">Actual Result</div>
+                                    <textarea class="textarea-box" readonly>Failed to navigate to https://lms.kluniversity.in/login/index.php: page.goto: Timeout 60000ms exceeded.
+Call log:
+[2m  - navigating to "https://lms.kluniversity.in/login/index.php", waiting until "commit"[22m
+</textarea>
+                                </div>
+                                
+                                <div class="result-card">
+                                    <div class="detail-label">Time Elapsed</div>
+                                    <div style="font-size: 20px; font-weight: 800; margin-top: 8px;">65.171s</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            
